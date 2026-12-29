@@ -1,3 +1,4 @@
+
 name: Build BOMBAY CAR SYSTEM APK
 
 on:
@@ -24,6 +25,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+
+      - name: Extract project ZIP
+        run: unzip -q BombayCarSystem_3D_Prototype.zip -d .
 
       - name: Build APK
         run: gradle -p BombayCarSystem assembleDebug
